@@ -332,7 +332,7 @@ public class AppThreadService implements Runnable {
 		    		                if (message.contains("Este documento ya fue enviado anteriormente")) {
 		    		                	//Obtebemos el cune
 		    		                	cune = respuesta.get("cune").toString();	
-		    		                	xEnvioFE = xEnvioFE_Dian;
+		    		                	xEnvioFE = xEnvioFE_cumplido;
 		    		                }else {
 		    		                	
 		    		                	xEnvioFE = xEnvioFE_error;

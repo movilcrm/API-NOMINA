@@ -761,7 +761,7 @@ public class ApiNETask implements Runnable {
                 }
 
                 // Deduccion
-                if (listaDctoArr.get(i).getIdCategoria() == 1800 && listaDctoArr.get(i).getVRVENTAUNITARIO()> 0) {
+                if (listaDctoArr.get(i).getIdCategoria() == 1800 ) {
                 	
                 	System.out.println("Ingresò a Deduccion");
                 	
@@ -773,7 +773,7 @@ public class ApiNETask implements Runnable {
 
 
                     	objDeduction.put("eps_type_law_deductions_id", 1);
-                        objDeduction.put("eps_deduction", valor);
+                        objDeduction.put("eps_deduction", Double.parseDouble(valor) <= 0 ? "0.00" : valor);
                         objDcto.put("deductions", objDeduction);
 
                     }
@@ -781,9 +781,9 @@ public class ApiNETask implements Runnable {
                     // Deduccion pension_fund
                     if (listaDctoArr.get(i).getIdPluNE() == 1801) {
 
-
+                    	
                     	objDeduction.put("pension_type_law_deductions_id", 5);
-                        objDeduction.put("pension_deduction", valor);
+                        objDeduction.put("pension_deduction", Double.parseDouble(valor) <= 0 ? "0.00" : valor);
                         objDcto.put("deductions", objDeduction);
 
                     }
@@ -792,7 +792,7 @@ public class ApiNETask implements Runnable {
                     if (listaDctoArr.get(i).getIdPluNE() == 1802) {
 
 
-                        objDeduction.put("fondosp_deduction_SP", valor);
+                        objDeduction.put("fondosp_deduction_SP", Double.parseDouble(valor) <= 0 ? "0.00" : valor);
                         objDcto.put("deductions", objDeduction);
 
                     }
@@ -800,7 +800,7 @@ public class ApiNETask implements Runnable {
                     // Deduccion voluntary_pension
                     if (listaDctoArr.get(i).getIdPluNE() == 1803) {
 
-                        objDeduction.put("voluntary_pension", valor);
+                        objDeduction.put("voluntary_pension", Double.parseDouble(valor) <= 0 ? "0.00" : valor);
                         objDcto.put("deductions", objDeduction);
 
                     }
@@ -808,13 +808,13 @@ public class ApiNETask implements Runnable {
                     // Deduccion tax_lien
                     if (listaDctoArr.get(i).getIdPluNE() == 1804) {
 
-                        objDeduction.put("withholding_at_source", valor);
+                        objDeduction.put("withholding_at_source", Double.parseDouble(valor) <= 0 ? "0.00" : valor);
                         objDcto.put("deductions", objDeduction);
 
                     }
 
                     // Deduccion other_deductions
-                    if (listaDctoArr.get(i).getIdPluNE() == 1805) {
+                    if (listaDctoArr.get(i).getIdPluNE() == 1805 && Double.parseDouble(valor) > 0) {
 
                         objOther_deductions.put("other_deduction", valor);
                         arrOther_deductions.put(objOther_deductions);
