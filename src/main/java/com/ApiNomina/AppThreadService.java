@@ -193,7 +193,10 @@ public class AppThreadService implements Runnable {
 	    	// NOMINA 
 	           if (xTipo.equals("nomina")) {
                
-	              String urlNomina = "http://78.46.19.158/api/ubl2.1/payroll";
+	              //String urlNomina = "http://78.46.19.158/api/ubl2.1/payroll";
+	              
+	             //NUEVO-SERVIDOR
+	              String urlNomina = "http://157.90.83.152:81/api/ubl2.1/payroll";
 	               
 
 	                   // #1--Genera Json

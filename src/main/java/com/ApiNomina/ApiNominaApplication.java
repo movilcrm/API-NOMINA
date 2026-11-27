@@ -26,12 +26,12 @@ public static void main(String[] args) {
         String xSistema = args[3];
         String xTipo = args[4];
         
-//        int xIdLocal = 100;
+//        int xIdLocal = 51;
 //        int xIdTipoOrden = 8;
-//        int xIdDcto = 100060;
-//        String xSistema = "marketing";
-//        String xTipo = "ajuste";
-//        
+//        int xIdDcto = 808;
+//        String xSistema = "webcomercial";
+//        String xTipo = "nomina";
+        
         
        // Ejecutamos la aplicación Spring y obtenemos el contexto
         ConfigurableApplicationContext ctx = SpringApplication.run(ApiNominaApplication.class, args);

@@ -588,27 +588,73 @@ public class ApiNETask implements Runnable {
 
                     }
 
-                    // Devengado  + intereses cesantias
-                    if ((listaDctoArr.get(i).getIdPluNE() == 1423)
-                            || (listaDctoArr.get(i).getIdPluNE() == 1424)) {
+                    // Devengado  cesantias
+//                    if (listaDctoArr.get(i).getIdPluNE() == 1423) {
+//
+//                        if (!xLayoffsOk) { 
+//
+//                        	obSeverance.put("payment", valorDevengado);                       	
+//                            xLayoffsOk = true;
+//
+//                        }
+//                        
+//                        arrSeverance.put(obSeverance);
+//                        objAccrued.put("severance", arrSeverance);
+//                        objDcto.put("accrued", objAccrued);
+//    
+//                    }
+//                    
+//                    
+//                    //Devengado intereses cesantias
+//                    if (listaDctoArr.get(i).getIdPluNE() == 1424) {
+//
+//
+//                        if (listaDctoArr.get(i).getIdPluNE() == 1424) {
+//
+//                        	obSeverance.put("percentage", 12);
+//                        	obSeverance.put("interest_payment", valorDevengado);
+//                        	arrSeverance.put(obSeverance);
+//                        	objAccrued.put("severance", arrSeverance);
+//                            objDcto.put("accrued", objAccrued);
+//
+//                        }
+//                    }
+                    
+                    
+                    
+                    boolean tieneCesantias = false;
+                    boolean tieneIntereses = false;
 
-                        if (!xLayoffsOk) {
-                        	obSeverance.put("payment", valorDevengado);
-
-                            xLayoffsOk = true;
-
-                        }
-
-                        if (listaDctoArr.get(i).getIdPluNE() == 1424) {
-
-                        	obSeverance.put("percentage", 12);
-                        	obSeverance.put("interest_payment", valorDevengado);
-                        	arrSeverance.put(obSeverance);
-                        	objAccrued.put("severance", arrSeverance);
-                            objDcto.put("accrued", objAccrued);
-
-                        }
+                    // Devengado  cesantias
+                    if (listaDctoArr.get(i).getIdPluNE() == 1423 && valorDevengadoDouble > 0) {
+                        obSeverance.put("payment", valorDevengado);
+                        tieneCesantias = true;
                     }
+
+                    //Devengado intereses cesantias
+                    if (listaDctoArr.get(i).getIdPluNE() == 1424 && valorDevengadoDouble > 0) {
+                        obSeverance.put("percentage", 12);
+                        obSeverance.put("interest_payment", valorDevengado);
+                        tieneIntereses = true;
+                    }
+                    
+                    
+					if (tieneCesantias || tieneIntereses) {
+
+						if (!xLayoffsOk) {
+
+							arrSeverance.put(obSeverance);
+							objAccrued.put("severance", arrSeverance);
+							objDcto.put("accrued", objAccrued);
+							xLayoffsOk = true;
+
+						}
+
+					}
+                    
+                    
+                    
+                    
 
                     // Devengado incapacities
                     if (listaDctoArr.get(i).getIdPluNE() == 1425) {
@@ -757,6 +803,7 @@ public class ApiNETask implements Runnable {
                     
                     // Acumular al total
                     totalDevengado += valorDevengadoDouble;
+                    System.out.println("totalDevengado es --> " + totalDevengado);
 
                 }
 
